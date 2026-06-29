@@ -1,0 +1,1 @@
+# obsidian-tag-search-pro
