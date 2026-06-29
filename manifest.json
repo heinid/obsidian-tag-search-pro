@@ -1,0 +1,10 @@
+{
+	"id": "tag-search-pro",
+	"name": "Tag Search Pro",
+	"version": "1.0.2",
+	"minAppVersion": "0.15.0",
+	"description": "Right-click tags to search in a dedicated view.",
+	"author": "Me",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}
