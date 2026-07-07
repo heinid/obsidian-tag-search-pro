@@ -215,7 +215,11 @@ export async function performSearch(plugin: TagSearchPlugin, query: string): Pro
 
     for (const file of files) {
         try {
-            const content = await plugin.app.vault.cachedRead(file);
+            // Normalise CRLF → LF so block offsets match the editor's document,
+            // which Obsidian keeps in LF regardless of the file's on-disk endings.
+            // Without this, jump offsets drift by one char per preceding line,
+            // making later results in CRLF files land progressively off-target.
+            const content = (await plugin.app.vault.cachedRead(file)).replace(/\r\n/g, '\n');
             const lowerContent = content.toLowerCase();
 
             // Quick file-level pre-filter: at least ONE OR-group must have
